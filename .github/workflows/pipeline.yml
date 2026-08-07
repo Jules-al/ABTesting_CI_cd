@@ -1,0 +1,46 @@
+name: A/B Test CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Récupérer le code et les données
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    # 2. Configurer Python
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.10"
+        cache: 'pip'
+
+    # 3. Installer les dépendances
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    # 4. CI : Exécuter les tests unitaires
+    - name: Run Pytest (Continuous Integration)
+      run: |
+        pytest tests/
+
+    # 5. CD : Exécuter l'analyse et générer le rapport
+    - name: Run A/B Test Pipeline (Continuous Deployment)
+      run: |
+        python generate_report.py
+
+    # 6. Sauvegarder le rapport comme Artéfact téléchargeable
+    - name: Upload Report Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: ab-test-results
+        path: ab_test_report.json

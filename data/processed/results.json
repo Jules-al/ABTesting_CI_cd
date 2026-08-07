@@ -1,0 +1,15 @@
+{
+    "metrics": {
+        "control_conversion_rate": 0.5038759689922481,
+        "variant_conversion_rate": 0.5432728177070381,
+        "relative _lift": 0.07818759206473705,
+        "control_mean_balance": 2867.1897435897436,
+        "variant_mean_balance": 1763.7958342870222
+    },
+    "statistics": {
+        "conversion_z_test_p_value": 0.9821504925133502,
+        "balance_t_test_p_value": 0.0011713890213509062,
+        "conversion_significant": false
+    },
+    "recommendation": "Rester avec le contr\u00f4le"
+}

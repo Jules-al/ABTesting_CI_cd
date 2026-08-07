@@ -1,0 +1,15 @@
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Dossiers de données (on ne versionne que la structure, pas les CSV)
+data/raw/
+*.csv
+
+# Fichiers Python compilés
+__pycache__/
+*.pyc
+
+# Fichiers d'environnement locaux (clés API)
+.env
