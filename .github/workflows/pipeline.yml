@@ -31,7 +31,7 @@ jobs:
     # 4. CI : Exécuter les tests unitaires
     - name: Run Pytest (Continuous Integration)
       run: |
-        pytest tests/
+        python -m pytest tests/
 
     # 5. CD : Exécuter l'analyse et générer le rapport
     - name: Run A/B Test Pipeline (Continuous Deployment)
