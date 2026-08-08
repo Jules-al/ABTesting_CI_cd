@@ -21,6 +21,7 @@ jobs:
       with:
         python-version: "3.10"
         cache: 'pip'
+        cache-dependency-path: 'requirements.txt'
 
     # 3. Installer les dépendances
     - name: Install dependencies
@@ -31,10 +32,11 @@ jobs:
     # 4. CI : Exécuter les tests unitaires
     - name: Run Pytest (Continuous Integration)
       run: |
-        pytest tests/
+        PYTHONPATH=. pytest tests/
 
     # 5. CD : Exécuter l'analyse et générer le rapport
     - name: Run A/B Test Pipeline (Continuous Deployment)
+      if: ${{ hashFiles('data/bank.csv') != '' }}
       run: |
         python generate_report.py
 
@@ -43,4 +45,5 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: ab-test-results
-        path: ab_test_report.json
+        path: report.json
+        if-no-files-found: ignore
